@@ -104,6 +104,10 @@
             музычным выкананьні пры дапамозе інструментаў штучнага розуму (ШР).
           </p>
 
+          <p class="mobile-welcome library-news">
+            У нашай Бібліятэцы ўжо гучыць новы зімовы зборнік «Сьнежань»!
+          </p>
+
           <p class="mobile-welcome mobile-welcome-bottom">
             Жадаем прыемнага падарожжа ў бібліятэцы выданьняў.
           </p>
@@ -242,6 +246,10 @@
         opacity: 0;
       }
 
+      .library-news {
+        color: #d9c39a;
+      }
+
       .cursor {
         display: inline-block;
         animation: blink 1s infinite;
@@ -328,16 +336,21 @@
         transition: 0.3s ease;
       }
 
-      .about-link {
-        display: block;
-        margin-top: auto;
-        color: rgba(255, 255, 255, 0.75);
+.about-link {
+  display: block;
+  margin-top: auto;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.95rem;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
 
-        text-decoration: none;
-
-        font-size: 0.95rem;
-        opacity: 0.4;
-      }
+.about-link:hover {
+  opacity: 1;
+  color: #d9c39a;
+}
       .about-modal {
         position: fixed;
         inset: 0;
@@ -415,6 +428,10 @@
 
       .mobile-welcome {
         display: none;
+      }
+
+      .mobile-welcome.library-news {
+        color: #d9c39a;
       }
 
       @media (max-width: 768px) {
@@ -542,36 +559,65 @@
     </style>
     <script>
       const text = `Вітаем у прасторы праекта «Музыка Вершаў».
-      
-      Тут беларускае паэтычнае слова знаходзіць новую мастацкую праяву ў музычным выкананьні пры дапамозе інструментаў штучнага розуму (ШР).
 
-      Жадаем прыемнага падарожжа ў бібліятэцы выданьняў.
-      `;
+Тут беларускае паэтычнае слова знаходзіць новую мастацкую праяву ў музычным выкананьні пры дапамозе інструментаў штучнага розуму (ШР).
 
-      const element = document.getElementById("welcome-text");
+У нашай Бібліятэцы ўжо гучыць новы зімовы зборнік «Сьнежань»!
 
-      let i = 0;
+Жадаем прыемнага падарожжа ў бібліятэцы выданьняў.`;
 
-      function typeText() {
-        if (i < text.length) {
-          element.textContent = text.slice(0, i + 1);
-          element.innerHTML += '<span class="cursor">|</span>';
-          i++;
-          setTimeout(typeText, 35);
-        } else {
-          element.innerHTML =
-            text.replace(/\n/g, "<br>") + '<span class="cursor">|</span>';
+const element = document.getElementById("welcome-text");
+const news = "У нашай Бібліятэцы ўжо гучыць новы зімовы зборнік «Сьнежань»!";
 
-          setTimeout(() => {
-            document.querySelector(".library-link").style.color = "#d8b27a";
-          }, 400);
-        }
-      }
+let i = 0;
 
-      setTimeout(() => {
-        element.style.opacity = "1";
-        typeText();
-      }, 2500);
+function typeText() {
+  if (i < text.length) {
+    i++;
+    setTimeout(typeText, 35);
+  }
+
+const typed = text.slice(0, i);
+const start = text.indexOf(news);
+const end = start + news.length;
+
+element.textContent = "";
+
+if (i <= start) {
+  element.textContent = typed;
+} else {
+  element.appendChild(
+    document.createTextNode(text.slice(0, start))
+  );
+
+  const span = document.createElement("span");
+  span.className = "library-news";
+  span.textContent = text.slice(start, Math.min(i, end));
+  element.appendChild(span);
+
+  if (i > end) {
+    element.appendChild(
+      document.createTextNode(text.slice(end, i))
+    );
+  }
+}
+
+  const cursor = document.createElement("span");
+  cursor.className = "cursor";
+  cursor.textContent = "|";
+  element.appendChild(cursor);
+
+  if (i === text.length) {
+    setTimeout(() => {
+      document.querySelector(".library-link").style.color = "#d8b27a";
+    }, 400);
+  }
+}
+
+setTimeout(() => {
+  element.style.opacity = "1";
+  typeText();
+}, 2500);
 
       /* Пра праект */
 
