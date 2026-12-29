@@ -1,12 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://muzykaviersau.github.io/</loc>
   </url>
-
   <url>
     <loc>https://muzykaviersau.github.io/bibliateka/</loc>
   </url>
-
+  <url>
+    <loc>https://muzykaviersau.github.io/sniezan/</loc>
+  </url>
+  <url>
+    <loc>https://muzykaviersau.github.io/dzien-hierojau/</loc>
+  </url>
+  <url>
+    <loc>https://muzykaviersau.github.io/dziady-26/</loc>
+  </url>
+  <url>
+    <loc>https://muzykaviersau.github.io/kolas-1909-1917/</loc>
+  </url>
+  <url>
+    <loc>https://muzykaviersau.github.io/kupala-nezaleznasc-belarus/</loc>
+  </url>
 </urlset>
