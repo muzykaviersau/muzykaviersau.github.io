@@ -134,9 +134,10 @@
         </p>
 
         <p>
-          Тут вершы беларускіх аўтараў атрымліваюць новае музычнае гучаньне ў
-          аўдыё- і відэапраектах, створаных з дапамогай сучасных творчых
-          тэхналогій, у тым ліку інструментаў штучнага розуму (ШР).
+          «Музыка Вершаў» — беларускі культурніцка-мастацкі праект, у якім
+          клясычная і сучасная беларуская паэзія атрымлівае новую мастацкую
+          інтэрпрэтацыю праз песенную форму. Вынікі гэтай творчай працы
+          прадстаўленыя ў аўдыё- і відэапраектах.
         </p>
 
         <p>
@@ -336,21 +337,23 @@
         transition: 0.3s ease;
       }
 
-.about-link {
-  display: block;
-  margin-top: auto;
-  color: rgba(255, 255, 255, 0.75);
-  text-decoration: none;
-  font-size: 0.95rem;
-  opacity: 0.4;
-  cursor: pointer;
-  transition: opacity 0.3s ease, color 0.3s ease;
-}
+      .about-link {
+        display: block;
+        margin-top: auto;
+        color: rgba(255, 255, 255, 0.75);
+        text-decoration: none;
+        font-size: 0.95rem;
+        opacity: 0.4;
+        cursor: pointer;
+        transition:
+          opacity 0.3s ease,
+          color 0.3s ease;
+      }
 
-.about-link:hover {
-  opacity: 1;
-  color: #d9c39a;
-}
+      .about-link:hover {
+        opacity: 1;
+        color: #d9c39a;
+      }
       .about-modal {
         position: fixed;
         inset: 0;
@@ -566,58 +569,55 @@
 
 Жадаем прыемнага падарожжа ў бібліятэцы выданьняў.`;
 
-const element = document.getElementById("welcome-text");
-const news = "У нашай Бібліятэцы ўжо гучыць новы зімовы зборнік «Сьнежань»!";
+      const element = document.getElementById("welcome-text");
+      const news =
+        "У нашай Бібліятэцы ўжо гучыць новы зімовы зборнік «Сьнежань»!";
 
-let i = 0;
+      let i = 0;
 
-function typeText() {
-  if (i < text.length) {
-    i++;
-    setTimeout(typeText, 35);
-  }
+      function typeText() {
+        if (i < text.length) {
+          i++;
+          setTimeout(typeText, 35);
+        }
 
-const typed = text.slice(0, i);
-const start = text.indexOf(news);
-const end = start + news.length;
+        const typed = text.slice(0, i);
+        const start = text.indexOf(news);
+        const end = start + news.length;
 
-element.textContent = "";
+        element.textContent = "";
 
-if (i <= start) {
-  element.textContent = typed;
-} else {
-  element.appendChild(
-    document.createTextNode(text.slice(0, start))
-  );
+        if (i <= start) {
+          element.textContent = typed;
+        } else {
+          element.appendChild(document.createTextNode(text.slice(0, start)));
 
-  const span = document.createElement("span");
-  span.className = "library-news";
-  span.textContent = text.slice(start, Math.min(i, end));
-  element.appendChild(span);
+          const span = document.createElement("span");
+          span.className = "library-news";
+          span.textContent = text.slice(start, Math.min(i, end));
+          element.appendChild(span);
 
-  if (i > end) {
-    element.appendChild(
-      document.createTextNode(text.slice(end, i))
-    );
-  }
-}
+          if (i > end) {
+            element.appendChild(document.createTextNode(text.slice(end, i)));
+          }
+        }
 
-  const cursor = document.createElement("span");
-  cursor.className = "cursor";
-  cursor.textContent = "|";
-  element.appendChild(cursor);
+        const cursor = document.createElement("span");
+        cursor.className = "cursor";
+        cursor.textContent = "|";
+        element.appendChild(cursor);
 
-  if (i === text.length) {
-    setTimeout(() => {
-      document.querySelector(".library-link").style.color = "#d8b27a";
-    }, 400);
-  }
-}
+        if (i === text.length) {
+          setTimeout(() => {
+            document.querySelector(".library-link").style.color = "#d8b27a";
+          }, 400);
+        }
+      }
 
-setTimeout(() => {
-  element.style.opacity = "1";
-  typeText();
-}, 2500);
+      setTimeout(() => {
+        element.style.opacity = "1";
+        typeText();
+      }, 2500);
 
       /* Пра праект */
 
